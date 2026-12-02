@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CHANGE YOUR TAB NAME HERE -->
+  <title>Zlox Launcher</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0b0e14; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; }
+    header { background: #131822; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #232b3a; }
+    h1 { font-size: 1.3rem; color: #38bdf8; }
+    .btn { background: #2563eb; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn:hover { background: #1d4ed8; }
+    .btn-secondary { background: #232b3a; }
+    .btn-secondary:hover { background: #313c52; }
+    #menu { padding: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: #131822; border: 1px solid #232b3a; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .card h2 { font-size: 1.15rem; }
+    .card p { font-size: 0.85rem; color: #94a3b8; }
+    #game-view { display: none; flex: 1; width: 100%; border: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- CHANGE YOUR HEADER NAME HERE -->
+    <h1>Zlox Launcher</h1>
+    <div>
+      <input type="file" id="file-picker" accept=".html" style="display:none" />
+      <button class="btn btn-secondary" onclick="document.getElementById('file-picker').click()">+ Load Local .HTML</button>
+      <button class="btn btn-secondary" id="back-btn" style="display:none" onclick="showMenu()">Back to Menu</button>
+    </div>
+  </header>
+
+  <main id="menu">
+    <div class="card">
+      <div>
+        <h2>Incari Client 26.3</h2>
+        <p>Loads from ./incari/index.html</p>
+      </div>
+      <button class="btn" onclick="launchUrl('./incari/index.html')">Play</button>
+    </div>
+  </main>
+
+  <iframe id="game-view"></iframe>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const gameView = document.getElementById('game-view');
+    const backBtn = document.getElementById('back-btn');
+
+    function launchUrl(path) {
+      menu.style.display = 'none';
+      gameView.style.display = 'block';
+      backBtn.style.display = 'inline-block';
+      gameView.src = path;
+    }
+
+    function showMenu() {
+      gameView.src = 'about:blank';
+      gameView.style.display = 'none';
+      backBtn.style.display = 'none';
+      menu.style.display = 'grid';
+    }
+
+    document.getElementById('file-picker').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      launchUrl(URL.createObjectURL(file));
+    });
+  </script>
+</body>
+</html>
