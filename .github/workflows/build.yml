@@ -1,0 +1,31 @@
+name: Build Incari Offline HTML
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Unzip and Build Incari
+        run: |
+          unzip -q incari-client-main.zip
+          cd incari-client-main
+          sed -i 's/9f67e10ed013deeaad20ac3c800652765d493408/754b6bcf687e94523b96959bb4b55345144b4c70/g' incari.properties
+          chmod +x incari gradlew
+          ./incari setup
+          ./incari build --only compatible --html
+
+      - name: Upload incari.html
+        uses: actions/upload-artifact@v4
+        with:
+          name: incari-26.3-offline
+          path: incari-client-main/dist/incari.html
